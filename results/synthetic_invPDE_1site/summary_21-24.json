@@ -1,0 +1,30 @@
+[
+  {
+    "run_id": 21,
+    "seed": 63,
+    "num_epochs": 7500,
+    "final_loss": 0.04760167747735977,
+    "elapsed_seconds": 3438.164989233017
+  },
+  {
+    "run_id": 22,
+    "seed": 64,
+    "num_epochs": 7500,
+    "final_loss": 0.047709815204143524,
+    "elapsed_seconds": 3440.8107068538666
+  },
+  {
+    "run_id": 23,
+    "seed": 65,
+    "num_epochs": 7500,
+    "final_loss": 0.04742547124624252,
+    "elapsed_seconds": 3436.3394708633423
+  },
+  {
+    "run_id": 24,
+    "seed": 66,
+    "num_epochs": 7500,
+    "final_loss": 0.04777846857905388,
+    "elapsed_seconds": 3381.4444992542267
+  }
+]

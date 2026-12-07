@@ -1,0 +1,9 @@
+[
+  {
+    "run_id": 13,
+    "seed": 55,
+    "num_epochs": 7500,
+    "final_loss": 0.19038669764995575,
+    "elapsed_seconds": 24134.51031279564
+  }
+]
