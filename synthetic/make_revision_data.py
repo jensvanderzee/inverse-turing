@@ -11,7 +11,7 @@ CPU training on these GPU-made files reproduces the published losses to ~1e-6.
 
 Writes (2.7 MB each):
     results/revision_data/data_4site.pt           four sites, rainfall 16.5..24.5 (published data;
-                                                  input of the rainfall-error experiment)
+                                                  input of the four-site and rainfall-bias runs)
     results/revision_data/data_4site_samerain.pt  four sites, all at 16.5 (4.3 control)
 
 Usage:  python -m synthetic.make_revision_data            (needs a CUDA GPU; takes seconds)
@@ -20,7 +20,7 @@ import os
 
 import torch
 
-import synthetic.train_invPDE_synthetic_4site_rainnoise as rn
+import synthetic.train_invPDE_synthetic_4site as rn
 import synthetic.train_invPDE_synthetic_4site_samerain as sr
 
 OUT_DIR = os.path.join("results", "revision_data")

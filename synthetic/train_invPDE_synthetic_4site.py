@@ -1,39 +1,26 @@
 # -*- coding: utf-8 -*-
-# Paper: with --sigma 0, the included four-site runs (Figures 3, 4, 5 and 11, Tables 2 and 6); sigma > 0 is not used
+# Paper: the included four-site runs in results/synthetic_invPDE_4site (Figures 3, 4, 5 and 11, Tables 2 and 6)
 """
-Forcing-error experiment for reviewer comments 1.5 and 4.1: how well are the
-parameters recovered when the rainfall used for TRAINING is wrong?
+Four-site synthetic training runs, with checkpoints and CPU support.
 
-The ground truth is generated exactly as in the published four-site experiment
-(train_invPDE_synthetic_batch.py, imported here): same parameters, initial state,
-four annual rainfall levels linspace(16.5, 24.5, 4), seasonal shape, observation
-noise, 1 integration step per week. The model is then trained on a perturbed
-copy of that rainfall: every week of every year at every site is multiplied by
-an independent lognormal factor exp(sigma*z - sigma^2/2), z ~ N(0, 1), whose
-mean is 1. The expected annual total is unchanged; timing and intensity are not.
-In the manuscript this script is used only with sigma = 0, which trains on the
-true rainfall: these are the four-site runs of Table 2 and Figures 3-5
-(results/synthetic_invPDE_4site). The forcing-error runs (sigma > 0) are not
-reported. The constant rainfall bias is train_invPDE_synthetic_4site_rainbias.py.
+The ground truth is generated exactly as in train_invPDE_synthetic_batch.py
+(imported here): same parameters, initial state, four annual rainfall levels
+linspace(16.5, 24.5, 4), seasonal shape, observation noise, 1 integration step
+per week. The model is trained on the true rainfall.
 
-One forcing-error realisation is drawn per (sigma, --forcing_seed) and shared by
-all runs, as for real data, where there is one ERA5 record and many
-initialisations. Run seeds are 42 + id, so run k starts from the same initial
-parameters as run k of the published experiments.
+The training loop below is train_model_adam with the rainfall given per site and
+year, so that the rainfall-bias runs (train_invPDE_synthetic_4site_rainbias.py)
+and the data-volume control (train_invPDE_synthetic_4site_samerain.py) can use
+the same loop. With the true rainfall it reproduces train_model_adam exactly
+(checked with --check). Runs are checkpointed and resume after an interruption.
+Run seeds are 42 + id, so run k starts from the same initial parameters as run k
+of the one-site experiment.
 
-Scale of sigma: ERA5 against the Niamey AMMA-CATCH gauge network (1 deg box at
-13.5N 2.5E, daily, June-September 2002-2019) has bias -1.78 mm/d, bias-corrected
-RMSD 8.3 mm/d and correlation 35 % (GIRAFE v1, Table 4; ESSD 17:4097, 2025).
-
-The training loop below is train_model_adam with the rainfall indexed by year;
-with sigma = 0 it reproduces train_model_adam exactly (checked with --check).
-
-Usage:  python -m synthetic.train_invPDE_synthetic_4site_rainnoise --sigma 0.5 --start 0 --end 9 --gpu 0
-        python -m synthetic.train_invPDE_synthetic_4site_rainnoise --sigma 0.5 --start 3 --end 3 --device cpu \
+Usage:  python -m synthetic.train_invPDE_synthetic_4site --start 0 --end 29 --gpu 0
+        python -m synthetic.train_invPDE_synthetic_4site --start 3 --end 3 --device cpu \
                --data_file results/revision_data/data_4site.pt         (one run on one CPU core)
-        python -m synthetic.train_invPDE_synthetic_4site_rainnoise --check     (sigma = 0 and resume checks, GPU)
-Writes: results/synthetic_invPDE_4site_rainnoise<sigma>[_obs<obs>]/{models,results}/,
-        same format as the published runs, plus the forcing used (forcing.npz).
+        python -m synthetic.train_invPDE_synthetic_4site --check     (equivalence and resume checks)
+Writes: results/synthetic_invPDE_4site[_obs<obs>]/{models,results}/ and summary_XX-XX.json.
 """
 import argparse
 import json
@@ -59,12 +46,10 @@ NUM_EPOCHS = 7500
 LEARNING_RATE = 0.1
 
 
-def perturbed_forcing(profiles: List[List[float]], sigma: float, years: int, seed: int) -> np.ndarray:
-    """forcing[site, year, week] = clean weekly rate * lognormal factor with mean 1."""
+def true_forcing(profiles: List[List[float]], years: int) -> np.ndarray:
+    """forcing[site, year, week] = true weekly rainfall rate of that site, the same every year."""
     clean = np.asarray(profiles, dtype=float)                     # (sites, weeks)
-    rng = np.random.default_rng(seed)
-    z = rng.standard_normal((clean.shape[0], years, clean.shape[1]))
-    return clean[:, None, :] * np.exp(sigma * z - 0.5 * sigma ** 2)
+    return np.repeat(clean[:, None, :], years, axis=1)
 
 
 def train_model_adam_forcing(training_data, equilibrium_state, forcing, num_epochs, learning_rate,
@@ -251,26 +236,24 @@ def write_json_atomic(path, obj):
 
 
 def check_equivalence(device, epochs=3):
-    """sigma = 0 must reproduce train_model_adam exactly."""
+    """With the true rainfall, train_model_adam_forcing must reproduce train_model_adam exactly."""
     eq, profiles, data = make_data(device, NOISE_LEVEL)
-    forcing = perturbed_forcing(profiles, 0.0, YEARS, seed=0)
-    assert np.array_equal(forcing, np.broadcast_to(np.asarray(profiles)[:, None, :], forcing.shape))
+    forcing = true_forcing(profiles, YEARS).tolist()
     ref, _, _, _ = train_model_adam(data, eq, profiles, num_epochs=epochs, learning_rate=LEARNING_RATE,
                                     device=device, seed=42, save_interval=10, steps_per_week=1)
-    new, _, _, _ = train_model_adam_forcing(data, eq, forcing.tolist(), epochs, LEARNING_RATE, device, seed=42)
+    new, _, _, _ = train_model_adam_forcing(data, eq, forcing, epochs, LEARNING_RATE, device, seed=42)
     print("train_model_adam        :", ref)
     print("train_model_adam_forcing:", new)
-    print("sigma=0:", "IDENTICAL" if ref == new else f"DIFFERENT, max |diff| {max(abs(a - b) for a, b in zip(ref, new)):.3g}")
+    print("equivalence:", "IDENTICAL" if ref == new else f"DIFFERENT, max |diff| {max(abs(a - b) for a, b in zip(ref, new)):.3g}")
 
     # resume: 6 epochs straight vs. killed after 3 and resumed from the checkpoint
     import tempfile
-    noisy = perturbed_forcing(profiles, 0.5, YEARS, seed=0).tolist()
-    straight, m1, _, h1 = train_model_adam_forcing(data, eq, noisy, 6, LEARNING_RATE, device, seed=42)
+    straight, m1, _, h1 = train_model_adam_forcing(data, eq, forcing, 6, LEARNING_RATE, device, seed=42)
     with tempfile.TemporaryDirectory() as tmp:
         ck = os.path.join(tmp, "run.pt")
-        assert train_model_adam_forcing(data, eq, noisy, 6, LEARNING_RATE, device, seed=42,
+        assert train_model_adam_forcing(data, eq, forcing, 6, LEARNING_RATE, device, seed=42,
                                         ckpt_path=ck, ckpt_every=3, _stop_after=3) is None
-        resumed, m2, _, h2 = train_model_adam_forcing(data, eq, noisy, 6, LEARNING_RATE, device, seed=42,
+        resumed, m2, _, h2 = train_model_adam_forcing(data, eq, forcing, 6, LEARNING_RATE, device, seed=42,
                                                       ckpt_path=ck, ckpt_every=3)
     same_params = all(torch.equal(a, b) for a, b in zip(m1.parameters(), m2.parameters()))
     print("straight:", straight)
@@ -280,9 +263,7 @@ def check_equivalence(device, epochs=3):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[1])
-    ap.add_argument("--sigma", type=float, default=0.5, help="sd of log rainfall error per week")
     ap.add_argument("--obs_noise", type=float, default=NOISE_LEVEL)
-    ap.add_argument("--forcing_seed", type=int, default=0)
     ap.add_argument("--start", type=int, default=0)
     ap.add_argument("--end", type=int, default=9)
     ap.add_argument("--gpu", type=int, default=0)
@@ -292,7 +273,7 @@ def main():
                                                        "(required on a CPU)")
     ap.add_argument("--epochs", type=int, default=NUM_EPOCHS, help="only for smoke tests")
     ap.add_argument("--output_dir", default=None)
-    ap.add_argument("--check", action="store_true", help="sigma = 0 equivalence test and exit")
+    ap.add_argument("--check", action="store_true", help="equivalence and resume tests, then exit")
     args = ap.parse_args()
 
     device = pick_device(args.device, args.gpu, args.threads)
@@ -303,22 +284,13 @@ def main():
         return
 
     out = args.output_dir or os.path.join(
-        "results", f"synthetic_invPDE_4site_rainnoise{args.sigma:g}"
-        + ("" if args.obs_noise == NOISE_LEVEL else f"_obs{args.obs_noise:g}")
-        + ("" if args.forcing_seed == 0 else f"_fseed{args.forcing_seed}"))
+        "results", "synthetic_invPDE_4site" + ("" if args.obs_noise == NOISE_LEVEL else f"_obs{args.obs_noise:g}"))
     for sub in ("models", "results", "checkpoints"):
         os.makedirs(os.path.join(out, sub), exist_ok=True)
 
     equilibrium_state, profiles, training_data = get_data(
         args, device, ANNUAL_TOTALS, args.obs_noise, lambda: make_data(device, args.obs_noise))
-    forcing = perturbed_forcing(profiles, args.sigma, YEARS, args.forcing_seed)   # numpy: same on CPU and GPU
-    clean_annual = np.asarray(profiles).sum(axis=1) * 7.0
-    annual_ratio = forcing.sum(axis=2) * 7.0 / clean_annual[:, None]      # (sites, years)
-    # many tasks share this folder; the content is identical for all of them
-    write_npz_once(os.path.join(out, "forcing.npz"), forcing=forcing, clean=np.asarray(profiles),
-                   annual_ratio=annual_ratio)
-    print(f"sigma {args.sigma}: annual totals / truth, per site-year: "
-          f"mean {annual_ratio.mean():.3f}, min {annual_ratio.min():.3f}, max {annual_ratio.max():.3f}", flush=True)
+    forcing = true_forcing(profiles, YEARS)
 
     summary = []
     for run_id in range(args.start, args.end + 1):
@@ -335,8 +307,7 @@ def main():
         result = {"run_id": run_id, "seed": run_seed, "initial_params": initial_params,
                   "parameter_history": parameter_history, "loss_history": loss_history,
                   "num_epochs": len(loss_history), "final_loss": final_loss, "elapsed_seconds": elapsed,
-                  "sigma": args.sigma, "obs_noise": args.obs_noise, "forcing_seed": args.forcing_seed,
-                  "device": str(device), "data_file": args.data_file}
+                  "obs_noise": args.obs_noise, "device": str(device), "data_file": args.data_file}
         path = os.path.join(out, "results", f"result_{run_id:02d}.json")
         write_json_atomic(path, result)
         print(f"  Saved -> {path}", flush=True)

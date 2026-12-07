@@ -42,9 +42,9 @@ import torch
 
 from synthetic.train_invPDE_synthetic_batch import SyntheticDataGenerator, generate_weekly_precipitation, set_seed
 # Same loop as train_model_adam, plus checkpoint/resume; with the same rainfall every year it is
-# identical to train_model_adam (train_invPDE_synthetic_4site_rainnoise.py --check).
-from synthetic.train_invPDE_synthetic_4site_rainnoise import (get_data, pick_device, train_model_adam_forcing,
-                                                    write_json_atomic)
+# identical to train_model_adam (train_invPDE_synthetic_4site.py --check).
+from synthetic.train_invPDE_synthetic_4site import (get_data, pick_device, train_model_adam_forcing,
+                                            write_json_atomic)
 
 # ---------------------------------------------------------------- settings
 SAME_RAIN = 16.5             # annual rainfall of every site (= the one-site level)
