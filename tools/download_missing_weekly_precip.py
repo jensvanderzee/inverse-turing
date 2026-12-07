@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+# Paper: weekly ERA5 precipitation of the held-out sites j and k in data/ (Section 2.3.2)
 """
 Download complete weekly precipitation for the held-out subsites j and k.
 

@@ -1,3 +1,4 @@
+# Paper: Table 4
 """Estimate wall-clock runtime per single run for each experiment.
 
 Runs a small number of training epochs from each experiment's pipeline,

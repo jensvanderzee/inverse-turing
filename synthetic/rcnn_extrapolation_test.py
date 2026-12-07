@@ -1,3 +1,4 @@
+# Paper: Figure 5
 """Select the best RCNN model from `synthetic_rcnn_4site_retrain` and the
 best inverse-PDE model from `synthetic_invPDE_4site` by training loss,
 then test how they extrapolate to (a) longer time horizons and

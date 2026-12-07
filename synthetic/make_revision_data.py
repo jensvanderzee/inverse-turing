@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+# Paper: synthetic training data files in results/revision_data/ (needs a GPU)
 """
 Write the training data of the revision experiments to files, generated on a GPU exactly as for
 the published synthetic runs, so that the training runs can then be spread over CPU cores.

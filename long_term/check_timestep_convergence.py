@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
+# Paper: check of the integration time step used for Figure 7b
 """
-Time-step convergence of the long-term simulations (README, "Time step of the
-real-data model"): final mean biomass after 1000 years from subsite a, for a
+Time-step convergence of the long-term simulations: final mean biomass after 1000 years from subsite a, for a
 learned real-data model at a fixed annual rainfall, as a function of the number
 of integration sub-steps per week (dt = 1 / (52 * steps) yr).
 

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Paper: RCNN training runs (Figure 5)
 """
 Batch RCNN training script — run a range of training runs on a single GPU.
 

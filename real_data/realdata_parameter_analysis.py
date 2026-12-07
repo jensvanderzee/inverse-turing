@@ -1,3 +1,4 @@
+# Paper: final parameter values of the real-data runs, read by the scripts for Table 5 and Figure 7b
 
 #%%
 import os

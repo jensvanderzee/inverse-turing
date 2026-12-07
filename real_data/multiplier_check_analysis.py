@@ -1,3 +1,4 @@
+# Paper: Figures 8 and 9
 #%%
 import os
 import pickle

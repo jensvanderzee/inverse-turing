@@ -1,3 +1,4 @@
+# Paper: Figure 4
 """Compare learned PDE parameters against the ground-truth values used to
 generate the synthetic training data in `synthetic_invPDE_4site`.
 

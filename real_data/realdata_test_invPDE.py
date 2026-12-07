@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+# Paper: test MSE on the held-out sites (Table 5)
 """
 Test retrained PDE models on held-out sites (f, k, j).
 Models were trained on sites (b, i, c, e) using realdata_train_invPDE.py.

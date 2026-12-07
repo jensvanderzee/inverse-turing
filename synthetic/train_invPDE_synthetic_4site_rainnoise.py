@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+# Paper: with --sigma 0, the included four-site runs (Figures 3, 4, 5 and 11, Tables 2 and 6); sigma > 0 is not used
 """
 Forcing-error experiment for reviewer comments 1.5 and 4.1: how well are the
 parameters recovered when the rainfall used for TRAINING is wrong?

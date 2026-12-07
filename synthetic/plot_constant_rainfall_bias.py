@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+# Paper: Figure 11
 """
 Supplementary Figure 11: final learned parameters of the four-site synthetic experiment trained on the true rainfall
 (30 runs) and on rainfall multiplied by a constant factor alpha = 0.8 or 1.25 (10 runs each), plotted against the

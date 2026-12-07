@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+# Paper: real-data training runs (Figures 6 and 7b, Tables 3 and 5)
 """
 Train models using time series of satellite images from multiple locations
 with corresponding annual precipitation measurements

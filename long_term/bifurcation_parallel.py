@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+# Paper: 1000-year simulations for Figure 7b (takes hours)
 """
 Bifurcation diagram: average vegetation density vs. annual precipitation.
 

@@ -1,9 +1,10 @@
 # -*- coding: utf-8 -*-
+# Paper: seed of the multiplier runs (Supplementary Section 6.2)
 """
 Find a seed for which biomass multipliers 750, 1500 and 3000 all produce
 numerically stable training for at least 50 epochs on real satellite data.
 
-Place this file next to realdata_train_invPDE.py and run:
+Run from the repository root:
     python -m real_data.find_stable_seed
 """
 

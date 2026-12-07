@@ -1,3 +1,4 @@
+# Paper: Figure 6, Tables 3 and 5
 
 #%%
 import csv

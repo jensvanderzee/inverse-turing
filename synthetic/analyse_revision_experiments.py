@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+# Paper: Table 6 and the numbers of Supplementary Section 6.3
 """
 Parameter recovery in the revision experiments (Supplementary Section 6.3, Table 6; reviewer comments 4.3, 1.5, 4.1),
 with the Table 2 metric: |learned - truth| / truth of the last saved parameters, mean and standard deviation

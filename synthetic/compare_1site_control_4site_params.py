@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+# Paper: Figure 3
 """
 Figure 3: boxplots of the final learned parameters of the synthetic experiment for one site (red), the data-volume
 control with four sites that all receive the one-site rainfall (grey), and four sites with different rainfall (blue),

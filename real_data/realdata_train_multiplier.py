@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+# Paper: NDVI-to-biomass multiplier runs (Figures 8 and 9)
 """
 Fit the inverse PDE to the four training sites with a different
 NDVI-to-biomass multiplier (Supplementary Section 6.2, Figs. 8 and 9).

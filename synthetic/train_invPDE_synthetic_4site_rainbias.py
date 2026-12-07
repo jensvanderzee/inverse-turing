@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+# Paper: rainfall-bias runs (Figure 11, Supplementary Section 6.3)
 """
 Rainfall-bias experiment (reviewer comments 1.5 and 4.1):
 how well are the parameters recovered when the ANNUAL rainfall used for training is wrong, but the seasonal shape
