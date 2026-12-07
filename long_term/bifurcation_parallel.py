@@ -26,7 +26,7 @@ from matplotlib.colors import Normalize
 from matplotlib.offsetbox import OffsetImage, AnnotationBbox
 from tqdm import tqdm
 
-from realdata_train_invPDE import invRietkerk, RealDataLoader
+from real_data.realdata_train_invPDE import invRietkerk, RealDataLoader
 
 # ════════════════════════════════════════════════════════════════════════════
 # SETTINGS — change these before running

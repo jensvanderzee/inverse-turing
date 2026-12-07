@@ -27,10 +27,10 @@ RMSD 8.3 mm/d and correlation 35 % (GIRAFE v1, Table 4; ESSD 17:4097, 2025).
 The training loop below is train_model_adam with the rainfall indexed by year;
 with sigma = 0 it reproduces train_model_adam exactly (checked with --check).
 
-Usage:  python train_invPDE_synthetic_4site_rainnoise.py --sigma 0.5 --start 0 --end 9 --gpu 0
-        python train_invPDE_synthetic_4site_rainnoise.py --sigma 0.5 --start 3 --end 3 --device cpu \
+Usage:  python -m synthetic.train_invPDE_synthetic_4site_rainnoise --sigma 0.5 --start 0 --end 9 --gpu 0
+        python -m synthetic.train_invPDE_synthetic_4site_rainnoise --sigma 0.5 --start 3 --end 3 --device cpu \
                --data_file results/revision_data/data_4site.pt         (one run on one CPU core)
-        python train_invPDE_synthetic_4site_rainnoise.py --check     (sigma = 0 and resume checks, GPU)
+        python -m synthetic.train_invPDE_synthetic_4site_rainnoise --check     (sigma = 0 and resume checks, GPU)
 Writes: results/synthetic_invPDE_4site_rainnoise<sigma>[_obs<obs>]/{models,results}/,
         same format as the published runs, plus the forcing used (forcing.npz).
 """
@@ -45,7 +45,7 @@ import numpy as np
 import torch
 import torch.nn as nn
 
-from train_invPDE_synthetic_batch import (SyntheticDataGenerator, generate_weekly_precipitation,
+from synthetic.train_invPDE_synthetic_batch import (SyntheticDataGenerator, generate_weekly_precipitation,
                                           invRietkerk, set_seed, train_model_adam)
 
 # ---------------------------------------------------------------- settings

@@ -9,7 +9,7 @@ in realdata_train_invPDE.py. Steps per week follow the original runs
 (STEPS_PER_WEEK below).
 
 Usage (from the repository root, one multiplier per call):
-    python realdata_train_multiplier.py --multiplier 750
+    python -m real_data.realdata_train_multiplier --multiplier 750
 
 Writes results/real_data/models_multiplier_check/models/model_<mult>_00.pth and
 .../parameters/model_<mult>_00_params.pkl, which multiplier_check_analysis.py reads.
@@ -22,7 +22,7 @@ import pickle
 
 import torch
 
-from realdata_train_invPDE import RealDataLoader, train_model_real_data
+from real_data.realdata_train_invPDE import RealDataLoader, train_model_real_data
 
 DATA_DIR       = r"./data"
 SAVE_DIR       = r"./results/real_data/models_multiplier_check"

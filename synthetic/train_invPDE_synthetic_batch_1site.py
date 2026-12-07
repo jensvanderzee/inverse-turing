@@ -6,7 +6,7 @@ Derived from synthetic_invPDE_weekly notebook.
 
 Usage
 -----
-    python train_invPDE_synthetic_batch_1site.py --start 0 --end 29 --gpu 0
+    python -m synthetic.train_invPDE_synthetic_batch_1site --start 0 --end 29 --gpu 0
 
 Writes results/synthetic_invPDE_1site/{models,results}/ and a summary JSON.
 """

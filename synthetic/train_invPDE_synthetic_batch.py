@@ -9,7 +9,7 @@ come from four sites with annual precipitation linspace(16.5, 24.5, 4).
 
 Usage
 -----
-    python train_invPDE_synthetic_batch.py --start 0 --end 29 --gpu 0
+    python -m synthetic.train_invPDE_synthetic_batch --start 0 --end 29 --gpu 0
 
 Writes results/synthetic_invPDE_4site/{models,results}/ and a summary JSON.
 """

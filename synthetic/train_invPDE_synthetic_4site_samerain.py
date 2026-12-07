@@ -17,12 +17,12 @@ experiments, so the three conditions can be compared run by run.
     four sites, 16.5..24.5   -> results/synthetic_invPDE_4site   (published)
     four sites, all 16.5     -> results/synthetic_invPDE_4site_samerain (this script)
 
-Usage:  python train_invPDE_synthetic_4site_samerain.py --start 0 --end 9 --gpu 0
-        python train_invPDE_synthetic_4site_samerain.py --start 3 --end 3 --device cpu \
+Usage:  python -m synthetic.train_invPDE_synthetic_4site_samerain --start 0 --end 9 --gpu 0
+        python -m synthetic.train_invPDE_synthetic_4site_samerain --start 3 --end 3 --device cpu \
                --data_file results/revision_data/data_4site_samerain.pt   (one run on one CPU core)
         (--epochs 3 for a smoke test)
         Continue finished runs to 15000 epochs (not used in the manuscript):
-        python train_invPDE_synthetic_4site_samerain.py --start 0 --end 0 --device cpu \
+        python -m synthetic.train_invPDE_synthetic_4site_samerain --start 0 --end 0 --device cpu \
                --data_file results/revision_data/data_4site_samerain.pt --epochs 15000 \
                --continue_from results/synthetic_invPDE_4site_samerain_cpu \
                --output_dir results/synthetic_invPDE_4site_samerain_cpu_cont15000
@@ -39,10 +39,10 @@ import time
 import numpy as np
 import torch
 
-from train_invPDE_synthetic_batch import SyntheticDataGenerator, generate_weekly_precipitation, set_seed
+from synthetic.train_invPDE_synthetic_batch import SyntheticDataGenerator, generate_weekly_precipitation, set_seed
 # Same loop as train_model_adam, plus checkpoint/resume; with the same rainfall every year it is
 # identical to train_model_adam (train_invPDE_synthetic_4site_rainnoise.py --check).
-from train_invPDE_synthetic_4site_rainnoise import (get_data, pick_device, train_model_adam_forcing,
+from synthetic.train_invPDE_synthetic_4site_rainnoise import (get_data, pick_device, train_model_adam_forcing,
                                                     write_json_atomic)
 
 # ---------------------------------------------------------------- settings

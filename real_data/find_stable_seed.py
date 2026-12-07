@@ -4,12 +4,12 @@ Find a seed for which biomass multipliers 750, 1500 and 3000 all produce
 numerically stable training for at least 50 epochs on real satellite data.
 
 Place this file next to realdata_train_invPDE.py and run:
-    python find_stable_seed.py
+    python -m real_data.find_stable_seed
 """
 
 import torch
 import math
-from realdata_train_invPDE import (
+from real_data.realdata_train_invPDE import (
     RealDataLoader,
     train_model_real_data,
 )

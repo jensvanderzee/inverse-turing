@@ -15,9 +15,9 @@ its wall time, so only this estimate is available for that row.
 
 Usage
 -----
-    python measure_runtime.py                    # all experiments
-    python measure_runtime.py --only real        # only real-data
-    python measure_runtime.py --timed 20         # 20 timed epochs
+    python -m tools.measure_runtime                    # all experiments
+    python -m tools.measure_runtime --only real        # only real-data
+    python -m tools.measure_runtime --timed 20         # 20 timed epochs
 """
 #%%
 import argparse
@@ -81,7 +81,7 @@ def time_epochs(step_fn: Callable[[], None], warmup: int, timed: int,
 # 1. invPDE synthetic (shared code for 1-site and 4-site)
 # ----------------------------------------------------------------------
 def _make_invpde_synthetic_step(n_sites: int, device: torch.device):
-    from train_invPDE_synthetic_batch import (
+    from synthetic.train_invPDE_synthetic_batch import (
         SyntheticDataGenerator,
         generate_weekly_precipitation,
         invRietkerk,
@@ -153,7 +153,7 @@ def _make_invpde_synthetic_step(n_sites: int, device: torch.device):
 # 2. RCNN synthetic 4-site
 # ----------------------------------------------------------------------
 def _make_rcnn_step(device: torch.device):
-    from train_rcnn_batch import (
+    from synthetic.train_rcnn_batch import (
         SyntheticDataGenerator,
         generate_weekly_precipitation,
         RCNNBaseline,
@@ -216,7 +216,7 @@ def _make_rcnn_step(device: torch.device):
 # 3. invPDE real-data 4-site
 # ----------------------------------------------------------------------
 def _make_invpde_real_step(device: torch.device):
-    from realdata_train_invPDE import RealDataLoader, invRietkerk
+    from real_data.realdata_train_invPDE import RealDataLoader, invRietkerk
 
     t0 = time.perf_counter()
     loader = RealDataLoader(

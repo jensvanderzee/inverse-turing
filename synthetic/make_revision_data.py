@@ -13,14 +13,14 @@ Writes (2.7 MB each):
                                                   input of the rainfall-error experiment)
     results/revision_data/data_4site_samerain.pt  four sites, all at 16.5 (4.3 control)
 
-Usage:  python make_revision_data.py            (needs a CUDA GPU; takes seconds)
+Usage:  python -m synthetic.make_revision_data            (needs a CUDA GPU; takes seconds)
 """
 import os
 
 import torch
 
-import train_invPDE_synthetic_4site_rainnoise as rn
-import train_invPDE_synthetic_4site_samerain as sr
+import synthetic.train_invPDE_synthetic_4site_rainnoise as rn
+import synthetic.train_invPDE_synthetic_4site_samerain as sr
 
 OUT_DIR = os.path.join("results", "revision_data")
 

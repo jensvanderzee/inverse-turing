@@ -12,7 +12,7 @@ Reuses:
   - train_invPDE_synthetic_batch.invRietkerk  (inverse PDE with learned params)
 
 Run from the repo root:
-    python rcnn_extrapolation_test.py
+    python -m synthetic.rcnn_extrapolation_test
 """
 #%%
 import glob
@@ -24,7 +24,7 @@ import numpy as np
 import torch
 import torch.nn as nn
 
-from train_rcnn_batch import (
+from synthetic.train_rcnn_batch import (
     RCNNBaseline,
     SyntheticDataGenerator,
     generate_weekly_precipitation,

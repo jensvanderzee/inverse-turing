@@ -21,7 +21,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 
-from compare_1site_vs_4site_relerr import GROUND_TRUTH  # noqa: E402  (one source for the truth)
+from synthetic.compare_1site_vs_4site_relerr import GROUND_TRUTH  # noqa: E402  (one source for the truth)
 
 OUT_DIR = os.path.join("results", "param_comparison_1site_vs_4site")
 OUT = os.path.join(OUT_DIR, "final_params_1site_control_4site")

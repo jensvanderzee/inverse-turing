@@ -9,7 +9,7 @@ import matplotlib.pyplot as plt
 from matplotlib.colors import Normalize
 from matplotlib.offsetbox import OffsetImage, AnnotationBbox
 
-from realdata_train_invPDE import invRietkerk, RealDataLoader
+from real_data.realdata_train_invPDE import invRietkerk, RealDataLoader
 
 #%%
 # ── Paths ────────────────────────────────────────────────────────────────────

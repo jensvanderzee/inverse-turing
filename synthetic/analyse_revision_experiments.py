@@ -15,7 +15,7 @@ complete if it reached all epochs with a finite final loss; incomplete runs are 
 The rain use efficiency R is Eq. 3.1 (as for Table 3) with the mean biomass of the condition's training data; the
 loss at the true parameters is one forward simulation per site with the generator's parameters, as in training.
 
-Usage:  python analyse_revision_experiments.py
+Usage:  python -m synthetic.analyse_revision_experiments
 Reads:  the folders above, results/revision_data/data_4site{,_samerain}.pt (make_revision_data.py)
 Writes: results/revision_experiments/relerr_by_condition.csv (Table 6, rainfall-bias numbers of Section 6.3),
         relerr_per_run.csv, loss_at_truth.json
@@ -31,11 +31,11 @@ import torch
 import torch.nn as nn
 
 # Ground truth and names exactly as for Table 2 (one source); checked against the data generator.
-from compare_1site_vs_4site_relerr import GROUND_TRUTH, PARAM_NAMES, PRETTY_NAMES
+from synthetic.compare_1site_vs_4site_relerr import GROUND_TRUTH, PARAM_NAMES, PRETTY_NAMES
 # Rain use efficiency R exactly as for Table 3 (Eq. 3.1)
-from compare_invPDE_realdata_params_with_composite import compute_composite
-from train_invPDE_synthetic_batch import EcologicalParameters as EP
-from train_invPDE_synthetic_batch import invRietkerk
+from real_data.compare_invPDE_realdata_params_with_composite import compute_composite
+from synthetic.train_invPDE_synthetic_batch import EcologicalParameters as EP
+from synthetic.train_invPDE_synthetic_batch import invRietkerk
 
 NUM_EPOCHS = 7500
 RES = "results"

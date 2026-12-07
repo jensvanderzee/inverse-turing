@@ -19,7 +19,7 @@ Run seeds 42 + id, as in the published experiments (run k starts from the same i
 --mode constant --alpha 1 reproduces the four-site run (rainnoise script, sigma 0) exactly (smoke-tested).
 The manuscript reports the constant mode (alpha = 0.8 and 1.25, runs 0-9; Supplementary Section 6.3, Figure 11).
 
-Usage:  python train_invPDE_synthetic_4site_rainbias.py --mode constant --alpha 0.8 --start 0 --end 9 --device cpu \
+Usage:  python -m synthetic.train_invPDE_synthetic_4site_rainbias --mode constant --alpha 0.8 --start 0 --end 9 --device cpu \
             --data_file results/revision_data/data_4site.pt --output_dir results/synthetic_invPDE_4site_rainbias_const0.8
 Writes: OUT/{models,results,checkpoints}/ in the published format, plus forcing.npz (forcing used, clean profiles,
         annual factors).
@@ -32,7 +32,7 @@ import time
 import numpy as np
 import torch
 
-from train_invPDE_synthetic_4site_rainnoise import (ANNUAL_TOTALS, LEARNING_RATE, NOISE_LEVEL, NUM_EPOCHS, YEARS,
+from synthetic.train_invPDE_synthetic_4site_rainnoise import (ANNUAL_TOTALS, LEARNING_RATE, NOISE_LEVEL, NUM_EPOCHS, YEARS,
                                                     get_data, make_data, perturbed_forcing, pick_device,
                                                     train_model_adam_forcing, write_json_atomic, write_npz_once)
 

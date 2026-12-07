@@ -13,7 +13,7 @@ import matplotlib.pyplot as plt
 import os
 import json
 
-from realdata_train_invPDE import invRietkerk, RealDataLoader, EcologicalParameters
+from real_data.realdata_train_invPDE import invRietkerk, RealDataLoader, EcologicalParameters
 
 # ── Configuration ───────────────────────────────────────────────────────────
 PARAM_CSV = "results/parameter_history_analysis/four_site_final_parameter_values.csv"

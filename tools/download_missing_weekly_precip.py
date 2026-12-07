@@ -21,8 +21,8 @@ sites' weekly CSVs (verified by reproducing subsite_b to ~1e-16 mm/day):
 A missing or null day raises an error instead of being written as zero rain.
 
 Usage (needs only `earthengine-api`; runs in the `dataio` environment):
-    python download_missing_weekly_precip.py --project <earth-engine-cloud-project>
-    python download_missing_weekly_precip.py --project <id> --out-dir <dir>   # don't touch data/
+    python -m tools.download_missing_weekly_precip --project <earth-engine-cloud-project>
+    python -m tools.download_missing_weekly_precip --project <id> --out-dir <dir>   # don't touch data/
 
 The project can also be given with the EARTHENGINE_PROJECT environment variable.
 Authenticate once with `earthengine authenticate`.
@@ -41,7 +41,7 @@ import ee
 # SETTINGS
 # ════════════════════════════════════════════════════════════════════════════
 SUBSITES = ["subsite_j", "subsite_k"]   # subsites to process
-DATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
+DATA_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")   # repo root / data
 YEARS    = list(range(2013, 2024))       # match existing data range
 
 COLLECTION = "ECMWF/ERA5/HOURLY"

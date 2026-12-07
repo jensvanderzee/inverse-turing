@@ -24,7 +24,7 @@ import numpy as np
 import pandas as pd
 import torch
 
-import bifurcation_parallel as bp
+import long_term.bifurcation_parallel as bp
 
 MODELS = [95, 2]                     # best model on the test sites at 5 and at 3 steps per week
 ANNUAL_PRECIP_MM = 318.0             # highest Fig 7b inset

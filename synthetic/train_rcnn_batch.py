@@ -7,7 +7,7 @@ pause/resume, and matplotlib code removed.
 
 Usage
 -----
-    python train_rcnn_batch.py --start 0 --end 29 --gpu 0
+    python -m synthetic.train_rcnn_batch --start 0 --end 29 --gpu 0
 """
 
 import argparse
@@ -344,7 +344,7 @@ def train_single_run(
 def main():
     parser = argparse.ArgumentParser(
         description="Batch RCNN training — run a range of IDs on one GPU.",
-        epilog="Example:  python train_rcnn_batch.py --start 0 --end 9 --gpu 0",
+        epilog="Example:  python -m synthetic.train_rcnn_batch --start 0 --end 9 --gpu 0",
     )
     parser.add_argument("--start", type=int, required=True,
                         help="First run ID (inclusive)")

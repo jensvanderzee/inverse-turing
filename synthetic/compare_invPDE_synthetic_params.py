@@ -9,7 +9,7 @@ and loss_history) and:
      reference lines, plus a loss-history plot.
 
 Run from the repo root:
-    python compare_invPDE_synthetic_params.py
+    python -m synthetic.compare_invPDE_synthetic_params
 """
 #%%
 import json
