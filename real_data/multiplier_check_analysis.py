@@ -143,21 +143,22 @@ else:
 
 
 # ── 3c. Cosmetic scaling for DISPLAY ONLY ─────────────────────────────────
-SCALE_FACTOR = 900
-PARAMS_TO_SCALE = [p for p in param_names
-                   if "diffusion" in p or p in ("infiltration_rate", "plant_uptake_rate")]
+# Diffusion: px^2/yr * 900 = m^2/yr (30 m pixels). r1, r2: biomass is in
+# g/m^2, so raw values are in m^2/(g yr); * 1000 gives m^2/(kg yr).
+SCALE_FACTORS = {p: 900 for p in param_names if "diffusion" in p}
+SCALE_FACTORS.update({p: 1000 for p in ("infiltration_rate", "plant_uptake_rate") if p in param_names})
 
-print(f"\nScaling {PARAMS_TO_SCALE} by {SCALE_FACTOR} (display only)")
+print(f"\nScaling (display only): {SCALE_FACTORS}")
 
 for mult in param_histories:
     for snapshot in param_histories[mult]:
-        for p in PARAMS_TO_SCALE:
-            snapshot[p] *= SCALE_FACTOR
+        for p, f in SCALE_FACTORS.items():
+            snapshot[p] *= f
 
-for p in PARAMS_TO_SCALE:
-    final_df[p]  *= SCALE_FACTOR
-    init_df[p]   *= SCALE_FACTOR
-    disp_df[p]   *= SCALE_FACTOR
+for p, f in SCALE_FACTORS.items():
+    final_df[p]  *= f
+    init_df[p]   *= f
+    disp_df[p]   *= f
 
 disp_df["total_displacement"] = disp_df[param_names].sum(axis=1)
 

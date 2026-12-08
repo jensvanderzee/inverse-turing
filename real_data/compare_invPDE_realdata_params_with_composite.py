@@ -38,14 +38,18 @@ NDVI_TO_BIOMASS_MULTIPLIER = 1500.0
 LENGTH_FRAC = 0.9      # drop runs with fewer than 90% of the max snapshot count
 DEGEN_MIN = 1e-4       # drop runs with any final param <= this value (or NaN/inf)
 
-# Spatial-unit conversion: multiply these parameters by 900 for display and
-# reporting. Filter thresholds above still operate on the raw values.
+# Unit conversion for display and reporting. Filter thresholds above still
+# operate on the raw values.
+#   Diffusion: the Laplacian is in pixel units (30 m Landsat pixels), so
+#     px^2/yr * 900 = m^2/yr.
+#   r1, r2: biomass is in g/m^2, so raw values are in m^2/(g yr);
+#     * 1000 gives m^2/(kg yr).
 DISPLAY_SCALE = {
     "surface_water_diffusion_coeff": 900.0,
     "soil_water_diffusion_coeff":    900.0,
     "biomass_diffusion_coeff":       900.0,
-    "infiltration_rate":             900.0,
-    "plant_uptake_rate":             900.0,
+    "infiltration_rate":             1000.0,
+    "plant_uptake_rate":             1000.0,
 }
 
 
@@ -260,8 +264,8 @@ def print_latex_table(runs, B=None):
     """Print and save a LaTeX tabular summary: Parameter | Mean ± std | CV.
 
     Values for the base parameters are reported in display units (diffusion
-    coeffs, infiltration rate, and plant uptake rate are multiplied by 900
-    via DISPLAY_SCALE). The composite row, if B is provided, is computed
+    coeffs x 900, infiltration and plant uptake rate x 1000, via
+    DISPLAY_SCALE). The composite row, if B is provided, is computed
     per-run from the raw (unscaled) learned parameters and the training-time
     mean biomass B.
     """
