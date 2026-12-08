@@ -16531,10 +16531,7 @@
   "num_epochs": 7500,
   "final_loss": 0.19038672745227814,
   "elapsed_seconds": 24758.960910081863,
-  "mode": "constant",
-  "sigma": null,
   "alpha": 1.25,
-  "forcing_seed": 0,
   "device": "cpu",
   "data_file": "results/revision_data/data_4site.pt"
 }
