@@ -254,10 +254,12 @@ COMPOSITE_LABEL = (
 )
 
 
-def _fmt(value):
-    """Pick decimal places based on magnitude (matches the image style:
-    2 dp for |v| >= 10, 4 dp otherwise)."""
-    return f"{value:.2f}" if abs(value) >= 10 else f"{value:.4f}"
+def _fmt(value, ref=None):
+    """Pick decimal places based on magnitude: 2 dp for |ref| >= 10, 4 dp
+    otherwise. ref defaults to value; pass the mean when formatting a std so
+    that both sides of "mean +- std" get the same number of decimals."""
+    ref = value if ref is None else ref
+    return f"{value:.2f}" if abs(ref) >= 10 else f"{value:.4f}"
 
 
 def print_latex_table(runs, B=None):
@@ -295,7 +297,7 @@ def print_latex_table(runs, B=None):
         label, sym = PARAM_LABELS[name]
         lines.append(
             f"{label} (${sym}$) & "
-            f"${_fmt(base_mean[i])} \\pm {_fmt(base_std[i])}$ & "
+            f"${_fmt(base_mean[i])} \\pm {_fmt(base_std[i], base_mean[i])}$ & "
             f"{base_cv[i]:.4f} \\\\"
         )
         lines.append(r"\hline")
@@ -303,7 +305,7 @@ def print_latex_table(runs, B=None):
         label, sym = COMPOSITE_LABEL
         lines.append(
             f"{label} (${sym}$) & "
-            f"${_fmt(comp_mean)} \\pm {_fmt(comp_std)}$ & "
+            f"${_fmt(comp_mean)} \\pm {_fmt(comp_std, comp_mean)}$ & "
             f"{comp_cv:.4f} \\\\"
         )
         lines.append(r"\hline")
@@ -319,11 +321,11 @@ def print_latex_table(runs, B=None):
     print("-" * 78)
     for i, name in enumerate(TABLE_ORDER):
         label, sym = PARAM_LABELS[name]
-        cell = f"{_fmt(base_mean[i])} ± {_fmt(base_std[i])}"
+        cell = f"{_fmt(base_mean[i])} ± {_fmt(base_std[i], base_mean[i])}"
         print(f"{label + ' (' + sym + ')':<28} {cell:>24}  {base_cv[i]:>8.4f}")
     if B is not None:
         label, _sym = COMPOSITE_LABEL
-        cell = f"{_fmt(comp_mean)} ± {_fmt(comp_std)}"
+        cell = f"{_fmt(comp_mean)} ± {_fmt(comp_std, comp_mean)}"
         print(f"{label:<28} {cell:>24}  {comp_cv:>8.4f}")
     print()
 
