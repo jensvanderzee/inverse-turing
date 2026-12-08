@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# Paper: the included four-site runs in results/synthetic_invPDE_4site (Figures 3, 4, 5 and 11, Tables 2 and 6)
+# Paper: the included four-site runs in results/synthetic_invPDE_4site (Figures 3, 4, 5 and 11, Table 2)
 """
 Four-site synthetic training runs, with checkpoints and CPU support.
 

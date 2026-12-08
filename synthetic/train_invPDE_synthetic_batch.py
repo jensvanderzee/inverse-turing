@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Paper: four-site synthetic training runs (Figures 3, 4, 5 and 11, Tables 2 and 6)
+# Paper: four-site synthetic training runs (Figures 3, 4, 5 and 11, Table 2)
 """
 Batch Inverse PDE training script, four synthetic sites - run a range of
 training runs on a single GPU.

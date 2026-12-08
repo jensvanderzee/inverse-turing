@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# Paper: data-volume control runs (Figure 3, Table 6)
+# Paper: data-volume control runs (Figure 3, Table 2)
 """
 Data-volume control for reviewer comment 4.3: four synthetic sites that all
 receive the SAME rainfall (the one-site level, 16.5), so that the training data

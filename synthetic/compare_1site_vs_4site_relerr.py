@@ -1,4 +1,4 @@
-# Paper: Table 2
+# Paper: Table 2, 1-site and 4-site columns (the full table with the control: synthetic.analyse_revision_experiments)
 
 #%%
 import json

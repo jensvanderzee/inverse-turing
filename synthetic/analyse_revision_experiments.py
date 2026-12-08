@@ -1,14 +1,14 @@
 # -*- coding: utf-8 -*-
-# Paper: Table 6 and the numbers of Supplementary Section 6.3
+# Paper: Table 2 (all three columns) and the numbers of Supplementary Section 6.3
 """
-Parameter recovery in the revision experiments (Supplementary Section 6.3, Table 6; reviewer comments 4.3, 1.5, 4.1),
+Parameter recovery in the revision experiments (Table 2 and Supplementary Section 6.3; reviewer comments 4.3, 1.5, 4.1),
 with the Table 2 metric: |learned - truth| / truth of the last saved parameters, mean and standard deviation
 (ddof = 0, as in Table 2) over runs.
 
 Conditions (one results folder each, same JSON format; all trained with learning-rate decay 0.999):
     1 site                      results/synthetic_invPDE_1site                (Table 2)
     4 sites                     results/synthetic_invPDE_4site                (Table 2)
-    4 sites, same rain          results/synthetic_invPDE_4site_samerain       (data-volume control, Table 6)
+    4 sites, same rain          results/synthetic_invPDE_4site_samerain       (data-volume control, Table 2)
     constant bias x0.8, x1.25   results/synthetic_invPDE_4site_rainbias_const<a>  (rainfall bias, Figure 11)
 
 Runs are paired by run ID: run k starts from the same initial parameters in every condition. A run counts as
@@ -18,7 +18,7 @@ loss at the true parameters is one forward simulation per site with the generato
 
 Usage:  python -m synthetic.analyse_revision_experiments
 Reads:  the folders above, results/revision_data/data_4site{,_samerain}.pt (make_revision_data.py)
-Writes: results/revision_experiments/relerr_by_condition.csv (Table 6, rainfall-bias numbers of Section 6.3),
+Writes: results/revision_experiments/relerr_by_condition.csv (Table 2, rainfall-bias numbers of Section 6.3),
         relerr_per_run.csv, loss_at_truth.json
 """
 import csv
@@ -135,7 +135,7 @@ def main():
                             R_relerr=np.mean([v["R_relerr"] for v in good]),
                             j_median=np.median([v["last"]["water_use_efficiency"] for v in good]))
 
-    # ---- Table 6 (and Table 2 layout): mean |rel err| (std) per parameter and condition
+    # ---- Table 2: mean |rel err| (std) per parameter and condition
     print("\nMean |relative error| (std) over complete runs, relative to the true parameters")
     print(f"{'parameter':28s}" + "".join(f"{l[:22]:>24s}" for l in labels))
     for i, name in enumerate(PARAM_NAMES):
