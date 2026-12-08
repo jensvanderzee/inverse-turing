@@ -84,7 +84,7 @@ def main():
         ax.grid(axis="y", alpha=0.3)
         ax.legend(fontsize=10, loc="best", framealpha=0.85)
     for ax in axes[-1]:
-        ax.set_xlabel("mean annual rainfall, 4 sites (mm yr$^{-1}$)")
+        ax.set_xlabel("mean annual rainfall, 4 sites")
     fig.tight_layout()
     for ext in ("png", "pdf"):
         fig.savefig(f"{OUT}.{ext}", dpi=150)
