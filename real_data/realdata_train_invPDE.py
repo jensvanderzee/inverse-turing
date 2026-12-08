@@ -297,54 +297,21 @@ class RealDataLoader:
         """Load data for a single location"""
         print(f"Loading data from {location_path}")
 
-        # Load precipitation data
+        # Load the weekly ERA5 precipitation (mean rate in mm/day per week, 52 weeks per year). This is the only
+        # rainfall input; the annual totals below are derived from it (sum of rate x 7 days) and only printed.
+        if not self.use_weekly_precip:
+            raise ValueError("Only weekly precipitation is supported (use_weekly_precip=True)")
         precip_dir = os.path.join(location_path, f'{location_name}_precip')
-        precip_file = os.path.join(precip_dir, f'{location_name}_precip.csv')
-
-        if not os.path.exists(precip_file):
-            raise FileNotFoundError(f"Precipitation file not found: {precip_file}")
-
-        precip_df = pd.read_csv(precip_file)
-        print(f"  Precipitation data columns: {list(precip_df.columns)}")
-
-        # Handle the datetime and precipitation columns
-        # Assuming datetime column contains year information (e.g., 232013 -> 2013)
-        if 'datetime' in precip_df.columns and 'total_precipitation_sum' in precip_df.columns:
-            # Extract year from datetime (assuming format like 232013 where last 4 digits are year)
-            precip_df['year'] = precip_df['datetime'].astype(str).str[-4:].astype(int)
-            precip_dict = dict(zip(precip_df['year'], precip_df['total_precipitation_sum']*1000))
-        else:
-            # Try alternative column names
-            date_cols = [col for col in precip_df.columns if 'date' in col.lower() or 'year' in col.lower()]
-            precip_cols = [col for col in precip_df.columns if 'precip' in col.lower() or 'rain' in col.lower()]
-
-            if len(date_cols) > 0 and len(precip_cols) > 0:
-                date_col = date_cols[0]
-                precip_col = precip_cols[0]
-
-                # Extract year if needed
-                if precip_df[date_col].dtype == 'object' or precip_df[date_col].max() > 3000:
-                    precip_df['year'] = precip_df[date_col].astype(str).str[-4:].astype(int)
-                else:
-                    precip_df['year'] = precip_df[date_col]
-
-                precip_dict = dict(zip(precip_df['year'], precip_df[precip_col]))
-            else:
-                raise ValueError(f"Could not identify date and precipitation columns in {precip_file}")
-
-        # Load weekly precipitation if requested
+        weekly_precip_file = os.path.join(precip_dir, f'{location_name}_weekly_precip.csv')
+        if not os.path.exists(weekly_precip_file):
+            raise FileNotFoundError(f"Weekly precipitation file not found: {weekly_precip_file}")
+        weekly_df = pd.read_csv(weekly_precip_file)
         weekly_precip_dict = {}
-        if self.use_weekly_precip:
-            weekly_precip_file = os.path.join(precip_dir, f'{location_name}_weekly_precip.csv')
-            if os.path.exists(weekly_precip_file):
-                weekly_df = pd.read_csv(weekly_precip_file)
-                for year in weekly_df['year'].unique():
-                    year_data = weekly_df[weekly_df['year'] == year].sort_values('week')
-                    weekly_precip_dict[int(year)] = year_data['precipitation_mm_per_day'].tolist()
-                print(f"  Loaded weekly precipitation: {len(weekly_precip_dict)} years")
-            else:
-                print(f"  Warning: Weekly precipitation file not found: {weekly_precip_file}")
-                print(f"  Will distribute annual totals evenly across 52 weeks as fallback")
+        for year in weekly_df['year'].unique():
+            year_data = weekly_df[weekly_df['year'] == year].sort_values('week')
+            weekly_precip_dict[int(year)] = year_data['precipitation_mm_per_day'].tolist()
+        precip_dict = {year: 7.0 * sum(rates) for year, rates in weekly_precip_dict.items()}  # mm per year
+        print(f"  Loaded weekly precipitation: {len(weekly_precip_dict)} years")
 
         # Load satellite images
         images_dir = os.path.join(location_path, f'{location_name}_ndvi')
@@ -364,20 +331,13 @@ class RealDataLoader:
                 # Extract 4-digit year from filename (assuming format like "something_YYYY.tif")
                 year = int(filename.split('_')[-1].split('.')[0])
                 
-                if year in precip_dict:
+                if year in weekly_precip_dict:
                     entry = {
                         'year': year,
                         'file_path': img_file,
-                        'precipitation': precip_dict[year]
+                        'precipitation': precip_dict[year],
+                        'weekly_precipitation': weekly_precip_dict[year]
                     }
-                    if self.use_weekly_precip:
-                        if year in weekly_precip_dict:
-                            entry['weekly_precipitation'] = weekly_precip_dict[year]
-                        else:
-                            # Fallback: distribute annual total evenly across 52 weeks
-                            annual_mm = precip_dict[year]
-                            weekly_rate = annual_mm / 365.0  # mm/day
-                            entry['weekly_precipitation'] = [weekly_rate] * 52
                     image_data.append(entry)
                 else:
                     print(f"Warning: No precipitation data for year {year} from {filename}")
