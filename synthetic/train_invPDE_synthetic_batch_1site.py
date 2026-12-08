@@ -256,7 +256,7 @@ def train_model_adam(training_data: List[List[torch.Tensor]],
     parameter_history = []
 
     optimizer = torch.optim.Adam(model.parameters(), lr=learning_rate, betas=(0.9, 0.95), eps=1e-8)
-    # Learning-rate decay 0.999 per epoch, as in the revised manuscript (Sec. 2.2.3) and all reported synthetic runs.
+    # Learning-rate decay 0.999 per epoch, as in the manuscript (Sec. 2.2.3) and all reported synthetic runs.
     scheduler = torch.optim.lr_scheduler.StepLR(optimizer, step_size=1, gamma=0.999)
     loss_history = []
 

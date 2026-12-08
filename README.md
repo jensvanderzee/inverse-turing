@@ -19,8 +19,8 @@ are read from `data/` and outputs are written to `results/`. The results of all
 reported training runs are included, so the figures and tables can be rebuilt without
 retraining. The training scripts (names containing `train`) take `--start` and `--end`
 (run IDs), except `real_data.realdata_train_multiplier`, which takes `--multiplier`.
-Synthetic training data must be generated on a GPU: `synthetic.make_revision_data` writes
-the data files, which are included in `results/revision_data/`.
+Synthetic training data must be generated on a GPU: `synthetic.make_synthetic_data` writes
+the data files, which are included in `results/synthetic_data/`.
 
 ## Requirements
 

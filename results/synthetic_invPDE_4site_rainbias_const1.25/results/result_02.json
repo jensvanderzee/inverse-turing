@@ -16533,5 +16533,5 @@
   "elapsed_seconds": 24758.960910081863,
   "alpha": 1.25,
   "device": "cpu",
-  "data_file": "results/revision_data/data_4site.pt"
+  "data_file": "results/synthetic_data/data_4site.pt"
 }

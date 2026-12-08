@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 # Paper: Table 2 (all three columns) and the numbers of Supplementary Section 6.3
 """
-Parameter recovery in the revision experiments (Table 2 and Supplementary Section 6.3; reviewer comments 4.3, 1.5, 4.1),
+Parameter recovery in the synthetic experiments (Table 2 and Supplementary Section 6.3),
 with the Table 2 metric: |learned - truth| / truth of the last saved parameters, mean and standard deviation
 (ddof = 0, as in Table 2) over runs.
 
@@ -16,9 +16,9 @@ complete if it reached all epochs with a finite final loss; incomplete runs are 
 The rain use efficiency R is Eq. 3.1 (as for Table 3) with the mean biomass of the condition's training data; the
 loss at the true parameters is one forward simulation per site with the generator's parameters, as in training.
 
-Usage:  python -m synthetic.analyse_revision_experiments
-Reads:  the folders above, results/revision_data/data_4site{,_samerain}.pt (make_revision_data.py)
-Writes: results/revision_experiments/relerr_by_condition.csv (Table 2, rainfall-bias numbers of Section 6.3),
+Usage:  python -m synthetic.analyse_synthetic_experiments
+Reads:  the folders above, results/synthetic_data/data_4site{,_samerain}.pt (make_synthetic_data.py)
+Writes: results/synthetic_experiments/relerr_by_condition.csv (Table 2, rainfall-bias numbers of Section 6.3),
         relerr_per_run.csv, loss_at_truth.json
 """
 import csv
@@ -40,8 +40,8 @@ from synthetic.train_invPDE_synthetic_batch import invRietkerk
 
 NUM_EPOCHS = 7500
 RES = "results"
-DATA_DIR = os.path.join(RES, "revision_data")
-OUT = os.path.join(RES, "revision_experiments")
+DATA_DIR = os.path.join(RES, "synthetic_data")
+OUT = os.path.join(RES, "synthetic_experiments")
 TRUTH_IN_GENERATOR = {
     "infiltration_rate": EP.INFILTRATION_RATE, "seepage_rate": EP.SEEPAGE_RATE,
     "plant_uptake_rate": EP.PLANT_UPTAKE_RATE, "mortality_rate": EP.MORTALITY_RATE,

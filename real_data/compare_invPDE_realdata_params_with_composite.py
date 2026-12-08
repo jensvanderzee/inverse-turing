@@ -224,7 +224,7 @@ def print_summary(runs, B=None):
 
 
 # Display order and pretty names for the summary table (matches the
-# published table structure: diffusion coeffs, then loss/rate terms, then
+# table structure of the paper: diffusion coeffs, then loss/rate terms, then
 # infiltration / uptake / WUE, with the derived composite appended).
 TABLE_ORDER = [
     "surface_water_diffusion_coeff",
@@ -370,7 +370,7 @@ def _cell_param(raw, name):
 def print_latex_all_models_table(runs, B=None):
     """Print and save a per-model LaTeX table with all runs, sorted by test MSE.
 
-    Columns follow the published table structure (TABLE_ORDER) plus an extra
+    Columns follow the table structure of the paper (TABLE_ORDER) plus an extra
     Rain use efficiency (phi) column computed as the composite:
         phi = (r_2 B / (l_1 + r_2 B)) * (r_1 B / (l_2 + r_1 B)) * j
     using mean training biomass B.  The phi column is omitted when B is None.

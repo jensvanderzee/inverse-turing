@@ -1,5 +1,5 @@
 # Paper: Figure 5
-"""Select the best RCNN model from `synthetic_rcnn_4site_retrain` and the
+"""Select the best RCNN model from `synthetic_rcnn_4site` and the
 best inverse-PDE model from `synthetic_invPDE_4site` by training loss,
 then test how they extrapolate to (a) longer time horizons and
 (b) precipitation regimes outside the 4 training sites, using the
@@ -68,9 +68,9 @@ class _InvPDELearned(invRietkerk):
 # ---------------------------------------------------------------------------
 # Configuration
 # ---------------------------------------------------------------------------
-RETRAIN_DIR = os.path.join("results", "synthetic_rcnn_4site_retrain")
+RCNN_DIR = os.path.join("results", "synthetic_rcnn_4site")
 INVPDE_DIR = os.path.join("results", "synthetic_invPDE_4site")
-OUT_DIR = os.path.join(RETRAIN_DIR, "extrapolation_test")
+OUT_DIR = os.path.join(RCNN_DIR, "extrapolation_test")
 os.makedirs(OUT_DIR, exist_ok=True)
 
 GRID_SIZE = (128, 128)              # matches train_{rcnn,invPDE_synthetic}_batch
@@ -94,9 +94,9 @@ REGIMES = [
 # ---------------------------------------------------------------------------
 def find_best_run():
     """Return (run_id, seed, final_loss) of the best run across all summary JSONs."""
-    summary_files = sorted(glob.glob(os.path.join(RETRAIN_DIR, "summary_*.json")))
+    summary_files = sorted(glob.glob(os.path.join(RCNN_DIR, "summary_*.json")))
     if not summary_files:
-        raise FileNotFoundError(f"No summary_*.json in {RETRAIN_DIR}")
+        raise FileNotFoundError(f"No summary_*.json in {RCNN_DIR}")
     all_runs = []
     for sf in summary_files:
         with open(sf) as f:
@@ -109,7 +109,7 @@ def find_best_run():
 
 
 def load_rcnn(run_id, device):
-    ckpt_path = os.path.join(RETRAIN_DIR, f"run_{run_id:02d}.pt")
+    ckpt_path = os.path.join(RCNN_DIR, f"run_{run_id:02d}.pt")
     ckpt = torch.load(ckpt_path, map_location=device, weights_only=False)
     model = RCNNBaseline(hidden_channels=32, num_layers=1).to(device)
     model.load_state_dict(ckpt["model_state_dict"])

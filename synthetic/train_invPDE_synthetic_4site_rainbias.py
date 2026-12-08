@@ -1,21 +1,21 @@
 # -*- coding: utf-8 -*-
 # Paper: rainfall-bias runs (Figure 11, Supplementary Section 6.3)
 """
-Rainfall-bias experiment (reviewer comments 1.5 and 4.1):
+Rainfall-bias experiment (Supplementary Section 6.3):
 how well are the parameters recovered when the rainfall used for training is a constant factor alpha times the
 true rainfall? Data, training loop and helpers are those of train_invPDE_synthetic_4site.py, imported unchanged.
 
-The data are the published four-site data (true rainfall linspace(16.5, 24.5, 4), seasonal shape, noise); the
+The data are the reported four-site data (true rainfall linspace(16.5, 24.5, 4), seasonal shape, noise); the
 training rainfall is alpha x true rainfall. Eq. 2.1 is exactly invariant under p -> a p, j -> j / a (H, W start
 at zero), so the expected result is j / alpha with all other parameters at the truth. This tests whether
 TRAINING finds that solution (Adam and the parameter clamp are not scale-invariant).
-Run seeds 42 + id, as in the published experiments (run k starts from the same initial parameters as run k there).
+Run seeds 42 + id, as in the reported experiments (run k starts from the same initial parameters as run k there).
 --alpha 1 reproduces the four-site run exactly. The manuscript reports alpha = 0.8 and 1.25, runs 0-9
 (Supplementary Section 6.3, Figure 11).
 
 Usage:  python -m synthetic.train_invPDE_synthetic_4site_rainbias --alpha 0.8 --start 0 --end 9 --device cpu \
-            --data_file results/revision_data/data_4site.pt --output_dir results/synthetic_invPDE_4site_rainbias_const0.8
-Writes: OUT/{models,results,checkpoints}/ in the published format, plus forcing.npz (forcing used, clean profiles,
+            --data_file results/synthetic_data/data_4site.pt --output_dir results/synthetic_invPDE_4site_rainbias_const0.8
+Writes: OUT/{models,results,checkpoints}/ in the reported format, plus forcing.npz (forcing used, clean profiles,
         annual factors).
 """
 import argparse

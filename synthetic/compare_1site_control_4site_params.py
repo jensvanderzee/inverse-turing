@@ -6,7 +6,7 @@ control with four sites that all receive the one-site rainfall (grey), and four 
 30 runs each. Question: does four times the data from ONE rainfall regime pin the parameters down, or only rainfall
 diversity? (Section 3.1, Supplementary Section 6.3.)
 
-Style as in the original two-condition figure: box + jittered points, ground truth dashed, y window +-55 % of the
+Style: box + jittered points, ground truth dashed, y window +-55 % of the
 truth. Runs outside the window are reported on stdout.
 Reads:  results/synthetic_invPDE_1site/results, results/synthetic_invPDE_4site_samerain/results,
         results/synthetic_invPDE_4site/results (result_*.json; train_invPDE_synthetic_batch_1site.py,

@@ -16539,5 +16539,5 @@
   ],
   "noise_level": 0.05,
   "device": "cpu",
-  "data_file": "results/revision_data/data_4site_samerain.pt"
+  "data_file": "results/synthetic_data/data_4site_samerain.pt"
 }

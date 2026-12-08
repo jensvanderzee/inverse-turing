@@ -9,7 +9,7 @@ truth? All runs of a condition end within ~1e-5, so the boxes collapse to their 
 short dotted lines. Y axis per panel: +-55 % of the truth as in Figure 3, widened in the j panel to include j / alpha.
 Reads:  results/synthetic_invPDE_4site/results (true rainfall; train_invPDE_synthetic_batch.py),
         results/synthetic_invPDE_4site_rainbias_const{0.8,1.25}/results (train_invPDE_synthetic_4site_rainbias.py)
-Writes: results/revision_experiments/final_params_constant_rainfall_bias.{png,pdf}
+Writes: results/synthetic_experiments/final_params_constant_rainfall_bias.{png,pdf}
 """
 import glob
 import json
@@ -22,7 +22,7 @@ import numpy as np  # noqa: E402
 
 from synthetic.compare_1site_vs_4site_relerr import GROUND_TRUTH  # noqa: E402  (one source for the truth)
 
-OUT_DIR = os.path.join("results", "revision_experiments")
+OUT_DIR = os.path.join("results", "synthetic_experiments")
 OUT = os.path.join(OUT_DIR, "final_params_constant_rainfall_bias")
 CONDS = [("synthetic_invPDE_4site_rainbias_const0.8", 0.8, "#9e9e9e"),     # ordered dry -> wet
          ("synthetic_invPDE_4site", 1.0, "#1f77b4"),

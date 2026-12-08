@@ -6,7 +6,7 @@ NDVI-to-biomass multiplier (Supplementary Section 6.2, Figs. 8 and 9).
 
 Every multiplier starts from the same initial parameters (seed 7, found with
 find_stable_seed.py) and is trained for 7500 epochs with learning rate 0.2, as
-in realdata_train_invPDE.py. Steps per week follow the original runs
+in realdata_train_invPDE.py. Steps per week follow the reported runs
 (STEPS_PER_WEEK below).
 
 Usage (from the repository root, one multiplier per call):
@@ -32,7 +32,7 @@ SEED           = 7
 NUM_EPOCHS     = 7500
 LEARNING_RATE  = 0.2
 
-# Integration sub-steps per week used in the original runs. 750, 1500 and 3000
+# Integration sub-steps per week used in the reported runs. 750, 1500 and 3000
 # are taken from their cluster logs, 1000 from its data_info.json. The value for
 # 2250 was not recorded; it was run together with 1000 and is assumed to match.
 STEPS_PER_WEEK = {750: 4, 1000: 5, 1500: 4, 2250: 5, 3000: 4}

@@ -18,7 +18,7 @@ of the one-site experiment.
 
 Usage:  python -m synthetic.train_invPDE_synthetic_4site --start 0 --end 29 --gpu 0
         python -m synthetic.train_invPDE_synthetic_4site --start 3 --end 3 --device cpu \
-               --data_file results/revision_data/data_4site.pt         (one run on one CPU core)
+               --data_file results/synthetic_data/data_4site.pt         (one run on one CPU core)
         python -m synthetic.train_invPDE_synthetic_4site --check     (equivalence and resume checks)
 Writes: results/synthetic_invPDE_4site[_obs<obs>]/{models,results}/ and summary_XX-XX.json.
 """
@@ -37,8 +37,8 @@ from synthetic.train_invPDE_synthetic_batch import (SyntheticDataGenerator, gene
                                           invRietkerk, set_seed, train_model_adam)
 
 # ---------------------------------------------------------------- settings
-ANNUAL_TOTALS = torch.linspace(16.5, 24.5, 4).tolist()   # as published
-NOISE_LEVEL = 0.05           # observation noise, as published (override with --obs_noise)
+ANNUAL_TOTALS = torch.linspace(16.5, 24.5, 4).tolist()   # as in the paper
+NOISE_LEVEL = 0.05           # observation noise, as in the paper (override with --obs_noise)
 EQUILIBRIUM_RAIN = 19.0
 EQUILIBRIUM_YEARS = 100
 YEARS = 10
@@ -69,7 +69,7 @@ def train_model_adam_forcing(training_data, equilibrium_state, forcing, num_epoc
     initial_params = {n: p.item() for n, p in model.named_parameters() if p.data.shape == torch.Size([1])}
     parameter_history = []
     optimizer = torch.optim.Adam(model.parameters(), lr=learning_rate, betas=(0.9, 0.95), eps=1e-8)
-    # Learning-rate decay 0.999 per epoch, as in the revised manuscript (Sec. 2.2.3) and all reported synthetic runs.
+    # Learning-rate decay 0.999 per epoch, as in the manuscript (Sec. 2.2.3) and all reported synthetic runs.
     scheduler = torch.optim.lr_scheduler.StepLR(optimizer, step_size=1, gamma=0.999)
     loss_history = []
     start_epoch = 0
@@ -144,7 +144,7 @@ def train_model_adam_forcing(training_data, equilibrium_state, forcing, num_epoc
 
 
 def make_data(device, obs_noise):
-    set_seed(42)  # same ground truth and noise stream as the published runs
+    set_seed(42)  # same ground truth and noise stream as the reported runs
     gen = SyntheticDataGenerator(grid_size=(128, 128), device=device)
     equilibrium_state = gen.generate_equilibrium_state(
         equilibrium_precipitation=EQUILIBRIUM_RAIN, equilibrium_years=EQUILIBRIUM_YEARS)
@@ -158,9 +158,9 @@ def make_data(device, obs_noise):
 # ---------------------------------------------------------------- data files and device
 # The synthetic truth (random initial state, observation noise) is drawn with torch.rand/randn on
 # the device, and the CPU and CUDA generators give different numbers for the same seed: data made
-# on a CPU are a different synthetic world from the published (GPU) one. So the data are made once
-# on a GPU (make_revision_data.py) and CPU runs load them. CPU training on GPU-made data reproduces
-# the published losses to ~1e-6 (checked 25 Nov 2026).
+# on a CPU are a different synthetic world from the reported (GPU) one. So the data are made once
+# on a GPU (make_synthetic_data.py) and CPU runs load them. CPU training on GPU-made data reproduces
+# the reported losses to ~1e-6 (checked 25 Nov 2026).
 def save_data_file(path, equilibrium_state, profiles, training_data, annual_totals, obs_noise):
     payload = {"equilibrium_state": equilibrium_state.cpu(), "profiles": profiles,
                "training_data": [[t.cpu() for t in site] for site in training_data],
@@ -201,8 +201,8 @@ def get_data(args, device, annual_totals, obs_noise, make):
     if args.data_file:
         return load_data_file(args.data_file, device, annual_totals, obs_noise)
     if device.type != "cuda":
-        raise RuntimeError("On a CPU, pass --data_file (made with make_revision_data.py on a GPU): "
-                           "data generated on a CPU differ from the published synthetic data")
+        raise RuntimeError("On a CPU, pass --data_file (made with make_synthetic_data.py on a GPU): "
+                           "data generated on a CPU differ from the reported synthetic data")
     print("Generating training data...", flush=True)
     return make()
 
@@ -269,7 +269,7 @@ def main():
     ap.add_argument("--gpu", type=int, default=0)
     ap.add_argument("--device", choices=["auto", "cuda", "cpu"], default="auto")
     ap.add_argument("--threads", type=int, default=1, help="CPU threads per run (1 is fastest per core)")
-    ap.add_argument("--data_file", default=None, help="training data made by make_revision_data.py "
+    ap.add_argument("--data_file", default=None, help="training data made by make_synthetic_data.py "
                                                        "(required on a CPU)")
     ap.add_argument("--epochs", type=int, default=NUM_EPOCHS, help="only for smoke tests")
     ap.add_argument("--output_dir", default=None)

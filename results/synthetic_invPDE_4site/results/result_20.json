@@ -16533,5 +16533,5 @@
   "elapsed_seconds": 22786.980230093002,
   "obs_noise": 0.05,
   "device": "cpu",
-  "data_file": "results/revision_data/data_4site.pt"
+  "data_file": "results/synthetic_data/data_4site.pt"
 }

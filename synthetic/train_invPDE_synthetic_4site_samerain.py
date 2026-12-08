@@ -1,35 +1,35 @@
 # -*- coding: utf-8 -*-
 # Paper: data-volume control runs (Figure 3, Table 2)
 """
-Data-volume control for reviewer comment 4.3: four synthetic sites that all
+Data-volume control (Table 2, Supplementary Section 6.3): four synthetic sites that all
 receive the SAME rainfall (the one-site level, 16.5), so that the training data
 are as large as in the four-site experiment but contain no rainfall diversity.
 
-Everything else is identical to the published four-site experiment
+Everything else is identical to the reported four-site experiment
 (train_invPDE_synthetic_batch.py, which this script imports): same ground truth,
 same initial (equilibrium) state, same seasonal rainfall shape, observation noise
 sigma = 0.05, 1 integration step per week, 7500 epochs, lr 0.1, run seed 42 + id.
 The four sites therefore share one true trajectory and differ only in their
 independent observation-noise realisations. With the same run IDs, run k starts
-from the same initial parameters as run k of the published 1-site and 4-site
+from the same initial parameters as run k of the reported 1-site and 4-site
 experiments, so the three conditions can be compared run by run.
 
-    one site (16.5)          -> results/synthetic_invPDE_1site   (published)
-    four sites, 16.5..24.5   -> results/synthetic_invPDE_4site   (published)
+    one site (16.5)          -> results/synthetic_invPDE_1site   (reported)
+    four sites, 16.5..24.5   -> results/synthetic_invPDE_4site   (reported)
     four sites, all 16.5     -> results/synthetic_invPDE_4site_samerain (this script)
 
 Usage:  python -m synthetic.train_invPDE_synthetic_4site_samerain --start 0 --end 9 --gpu 0
         python -m synthetic.train_invPDE_synthetic_4site_samerain --start 3 --end 3 --device cpu \
-               --data_file results/revision_data/data_4site_samerain.pt   (one run on one CPU core)
+               --data_file results/synthetic_data/data_4site_samerain.pt   (one run on one CPU core)
         (--epochs 3 for a smoke test)
         Continue finished runs to 15000 epochs (not used in the manuscript):
         python -m synthetic.train_invPDE_synthetic_4site_samerain --start 0 --end 0 --device cpu \
-               --data_file results/revision_data/data_4site_samerain.pt --epochs 15000 \
+               --data_file results/synthetic_data/data_4site_samerain.pt --epochs 15000 \
                --continue_from results/synthetic_invPDE_4site_samerain_cpu \
                --output_dir results/synthetic_invPDE_4site_samerain_cpu_cont15000
         (result JSONs then hold the full 15000-epoch histories; elapsed_seconds covers the continuation only)
 Writes: results/synthetic_invPDE_4site_samerain/{models,results}/ and summary_XX-XX.json,
-        in the same format as the published runs.
+        in the same format as the reported runs.
 """
 import argparse
 import json
@@ -49,8 +49,8 @@ from synthetic.train_invPDE_synthetic_4site import (get_data, pick_device, train
 # ---------------------------------------------------------------- settings
 SAME_RAIN = 16.5             # annual rainfall of every site (= the one-site level)
 N_SITES = 4
-NOISE_LEVEL = 0.05           # observation noise, as published
-EQUILIBRIUM_RAIN = 19.0      # initial state, as published
+NOISE_LEVEL = 0.05           # observation noise, as in the paper
+EQUILIBRIUM_RAIN = 19.0      # initial state, as in the paper
 EQUILIBRIUM_YEARS = 100
 YEARS = 10
 NUM_EPOCHS = 7500
@@ -60,8 +60,8 @@ ANNUAL_TOTALS = [SAME_RAIN] * N_SITES
 
 
 def make_data(device):
-    """The control's training data, generated exactly like the published four-site data."""
-    set_seed(42)  # same ground truth and noise stream as the published runs
+    """The control's training data, generated exactly like the reported four-site data."""
+    set_seed(42)  # same ground truth and noise stream as the reported runs
     gen = SyntheticDataGenerator(grid_size=(128, 128), device=device)
     equilibrium_state = gen.generate_equilibrium_state(
         equilibrium_precipitation=EQUILIBRIUM_RAIN, equilibrium_years=EQUILIBRIUM_YEARS)
@@ -79,7 +79,7 @@ def main():
     ap.add_argument("--gpu", type=int, default=0)
     ap.add_argument("--device", choices=["auto", "cuda", "cpu"], default="auto")
     ap.add_argument("--threads", type=int, default=1, help="CPU threads per run (1 is fastest per core)")
-    ap.add_argument("--data_file", default=None, help="training data made by make_revision_data.py "
+    ap.add_argument("--data_file", default=None, help="training data made by make_synthetic_data.py "
                                                        "(required on a CPU)")
     ap.add_argument("--epochs", type=int, default=NUM_EPOCHS, help="only for smoke tests")
     ap.add_argument("--output_dir", default=OUT_DEFAULT)
@@ -107,7 +107,7 @@ def main():
         print(f"\n{'=' * 60}\n Starting run ID {run_id}\n{'=' * 60}", flush=True)
         run_seed = 42 + run_id
         t0 = time.time()
-        forcing = [[p] * YEARS for p in profiles]     # same rainfall every year, as published
+        forcing = [[p] * YEARS for p in profiles]     # same rainfall every year, as in the paper
         ckpt = os.path.join(args.output_dir, "checkpoints", f"run_{run_id:02d}.pt")
         if args.continue_from and not os.path.exists(ckpt):
             src = os.path.join(args.continue_from, "checkpoints", f"run_{run_id:02d}.pt")

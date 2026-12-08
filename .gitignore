@@ -13,39 +13,23 @@ results/real_data/models/*
 !results/real_data/models/parameters/
 
 # ... and the synthetic runs reported in the manuscript (result JSONs, final weights, summaries; no checkpoints),
-# plus the synthetic training data of the revision experiments (see README, "Included results")
+# plus the synthetic training data files (see README)
 !results/synthetic_invPDE_1site/
 !results/synthetic_invPDE_4site/
 !results/synthetic_invPDE_4site_samerain/
 !results/synthetic_invPDE_4site_rainbias_const0.8/
 !results/synthetic_invPDE_4site_rainbias_const1.25/
-!results/synthetic_rcnn_4site_retrain/
+!results/synthetic_rcnn_4site/
 results/synthetic_*/checkpoints/
 results/synthetic_*/param_comparison/
 results/synthetic_*/extrapolation_test/
-!results/revision_data/
+!results/synthetic_data/
 
-# Local cluster job script and its logs
-inv_turing_rerun_4site.sh
-rerun_4site_*.out
-rerun_4site_*.err
-inv_turing_revision_experiments.sh
-revexp_*.out
-revexp_*.err
-run_revision_experiments_laptop.sh
-revexp_laptop.log
-inv_turing_revision_experiments_cpu.sh
-revexp_cpu_*.out
-revexp_cpu_*.err
-inv_turing_control_continue_cpu.sh
-contctrl_*.out
-contctrl_*.err
-inv_turing_lrdecay_cpu.sh
-lrdecay_*.out
-lrdecay_*.err
-inv_turing_rainbias_cpu.sh
-rainbias_*.out
-rainbias_*.err
+# Local cluster job scripts and their logs
+*.sh
+*.out
+*.err
+*.log
 
 # Python
 __pycache__/
@@ -59,10 +43,10 @@ desktop.ini
 .vscode/
 .idea/
 
-# Diagnostic and wrapper scripts used during the revision, not part of the release
+# Local diagnostic and wrapper scripts, not part of the release
 run_with_lr_decay.py
 diag_onesite_gamma.py
 diag_onesite_noisedraw.py
 
-# Superseded by compare_1site_control_4site_params.py (Figure 3 of the revision)
+# Superseded by compare_1site_control_4site_params.py (Figure 3)
 compare_1site_vs_4site_params.py

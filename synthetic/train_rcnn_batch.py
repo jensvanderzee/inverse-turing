@@ -358,8 +358,8 @@ def main():
     parser.add_argument("--gradient-clip", type=float, default=1.0)
     parser.add_argument("--print-every", type=int, default=50)
     parser.add_argument("--output-dir", type=str,
-                        default=os.path.join("results", "synthetic_rcnn_4site_retrain"),
-                        help="Directory to save results (default: results/synthetic_rcnn_4site_retrain/)")
+                        default=os.path.join("results", "synthetic_rcnn_4site"),
+                        help="Directory to save results (default: results/synthetic_rcnn_4site/)")
     parser.add_argument("--data-seed", type=int, default=42,
                         help="Seed for equilibrium & training data generation (default: 42)")
     args = parser.parse_args()
